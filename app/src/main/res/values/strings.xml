@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Car Dash Cam</string>
+    <string name="foundation_screen_title">Car Dash Cam</string>
+    <string name="foundation_status_badge">P02 Foundation Active</string>
+    <string name="foundation_message">Application foundation and quality gates established. Core recording pipeline, camera controls, and local storage management will be implemented in subsequent modules according to the project constitution.</string>
+    <string name="foundation_offline_note">Privacy Guarantee: 100% Offline Operation</string>
+</resources>
