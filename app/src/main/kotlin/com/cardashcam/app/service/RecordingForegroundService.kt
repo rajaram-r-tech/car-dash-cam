@@ -195,7 +195,15 @@ class RecordingForegroundService : LifecycleService() {
         val notification = notificationManager.buildNotification(state)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             val serviceType = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA
+                var types = ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA
+                val hasMic = ContextCompat.checkSelfPermission(
+                    this,
+                    Manifest.permission.RECORD_AUDIO
+                ) == PackageManager.PERMISSION_GRANTED
+                if (hasMic) {
+                    types = types or ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
+                }
+                types
             } else {
                 0
             }

@@ -93,6 +93,14 @@ class TimestampSurfaceProcessor : SurfaceProcessor {
             -0.95f, -0.78f, 0.0f,
             -0.10f, -0.78f, 0.0f
         )
+
+        // Texture coordinates for the overlay, vertically inverted so text renders right-side up
+        private val OVERLAY_TEX_COORDS = floatArrayOf(
+            0.0f, 1.0f,
+            1.0f, 1.0f,
+            0.0f, 0.0f,
+            1.0f, 0.0f
+        )
     }
 
     private val glThread = HandlerThread("TimestampGLThread").apply { start() }
@@ -116,6 +124,9 @@ class TimestampSurfaceProcessor : SurfaceProcessor {
 
     private val overlayVertexBuffer: FloatBuffer = ByteBuffer.allocateDirect(OVERLAY_QUAD_COORDS.size * 4)
         .order(ByteOrder.nativeOrder()).asFloatBuffer().put(OVERLAY_QUAD_COORDS).apply { position(0) }
+
+    private val overlayTexBuffer: FloatBuffer = ByteBuffer.allocateDirect(OVERLAY_TEX_COORDS.size * 4)
+        .order(ByteOrder.nativeOrder()).asFloatBuffer().put(OVERLAY_TEX_COORDS).apply { position(0) }
 
     private val texMatrix = FloatArray(16)
     private val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US)
@@ -277,7 +288,7 @@ class TimestampSurfaceProcessor : SurfaceProcessor {
             GLES20.glVertexAttribPointer(oPosLoc, 3, GLES20.GL_FLOAT, false, 0, overlayVertexBuffer)
 
             GLES20.glEnableVertexAttribArray(oTexLoc)
-            GLES20.glVertexAttribPointer(oTexLoc, 2, GLES20.GL_FLOAT, false, 0, texBuffer)
+            GLES20.glVertexAttribPointer(oTexLoc, 2, GLES20.GL_FLOAT, false, 0, overlayTexBuffer)
 
             GLES20.glActiveTexture(GLES20.GL_TEXTURE1)
             GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, overlayTextureId)

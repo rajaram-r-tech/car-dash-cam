@@ -28,7 +28,7 @@ data class RecordingConfiguration(
     val resolution: VideoResolution = VideoResolution.R_1080P,
     val frameRate: Int = 30,
     val segmentDurationMinutes: Int = DEFAULT_SEGMENT_DURATION_MINUTES,
-    val isAudioEnabled: Boolean = false,
+    val isAudioEnabled: Boolean = true,
     val overlays: OverlayConfiguration = OverlayConfiguration(),
     val segmentDurationSeconds: Int = segmentDurationMinutes * 60
 ) {

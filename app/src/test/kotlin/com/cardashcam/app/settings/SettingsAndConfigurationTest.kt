@@ -52,7 +52,7 @@ class SettingsAndConfigurationTest {
         assertEquals(VideoResolution.R_1080P, settings.resolution)
         assertEquals(30, settings.frameRate)
         assertEquals(3, settings.segmentDurationMinutes)
-        assertFalse(settings.isAudioEnabled)
+        assertTrue(settings.isAudioEnabled)
         assertTrue(settings.isLoopRecordingEnabled)
         assertEquals(10, settings.maxStorageGigabytes)
         assertTrue(settings.isAutoRecordingEnabled)
@@ -67,7 +67,7 @@ class SettingsAndConfigurationTest {
                 resolution = VideoResolution.R_720P,
                 frameRate = 60,
                 segmentDurationMinutes = 5,
-                isAudioEnabled = true,
+                isAudioEnabled = false,
                 isLoopRecordingEnabled = false,
                 maxStorageGigabytes = 20,
                 isAutoRecordingEnabled = false,
@@ -83,7 +83,7 @@ class SettingsAndConfigurationTest {
         assertEquals(VideoResolution.R_720P, restored.resolution)
         assertEquals(60, restored.frameRate)
         assertEquals(5, restored.segmentDurationMinutes)
-        assertTrue(restored.isAudioEnabled)
+        assertFalse(restored.isAudioEnabled)
         assertFalse(restored.isLoopRecordingEnabled)
         assertEquals(20, restored.maxStorageGigabytes)
         assertFalse(restored.isAutoRecordingEnabled)

@@ -402,8 +402,7 @@ class ReliabilityHardeningIntegrationTest {
         assertEquals(VideoResolution.R_1080P, defaults.resolution)
         assertEquals(30, defaults.frameRate)
         assertEquals(3, defaults.segmentDurationMinutes)
-        assertTrue(defaults.isLoopRecordingEnabled)
-        assertFalse(defaults.isAudioEnabled)
+        assertTrue(defaults.isAudioEnabled)
 
         // Update with valid settings using lambda
         repo.updateSettings {
@@ -411,7 +410,7 @@ class ReliabilityHardeningIntegrationTest {
                 resolution = VideoResolution.R_720P,
                 frameRate = 60,
                 segmentDurationMinutes = 5,
-                isAudioEnabled = true
+                isAudioEnabled = false
             )
         }
 
@@ -421,7 +420,7 @@ class ReliabilityHardeningIntegrationTest {
         assertEquals(VideoResolution.R_720P, loaded.resolution)
         assertEquals(60, loaded.frameRate)
         assertEquals(5, loaded.segmentDurationMinutes)
-        assertTrue(loaded.isAudioEnabled)
+        assertFalse(loaded.isAudioEnabled)
     }
 
     // =========================================================================

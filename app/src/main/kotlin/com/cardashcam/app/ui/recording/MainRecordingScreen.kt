@@ -60,7 +60,7 @@ fun MainRecordingScreen(
     val lifecycleOwner = LocalLifecycleOwner.current
     val scope = rememberCoroutineScope()
 
-    // 1. Camera permission tracking
+    // 1. Camera & Audio permissions tracking
     var hasCameraPermission by remember {
         mutableStateOf(
             ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
@@ -68,9 +68,9 @@ fun MainRecordingScreen(
     }
 
     val permissionLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestPermission()
-    ) { granted ->
-        hasCameraPermission = granted
+        contract = ActivityResultContracts.RequestMultiplePermissions()
+    ) { permissions ->
+        hasCameraPermission = permissions[Manifest.permission.CAMERA] ?: hasCameraPermission
     }
 
     // 2. State Holder instantiation
@@ -185,7 +185,9 @@ fun MainRecordingScreen(
                 } else {
                     PermissionDeniedFallback(
                         onRequestPermission = {
-                            permissionLauncher.launch(Manifest.permission.CAMERA)
+                            permissionLauncher.launch(
+                                arrayOf(Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO)
+                            )
                         },
                         onOpenSettings = {
                             context.startActivity(com.cardashcam.app.data.permissions.AndroidPermissionChecker.createAppSettingsIntent(context))
@@ -369,14 +371,14 @@ private fun PermissionDeniedFallback(
         )
         Spacer(modifier = Modifier.height(12.dp))
         Text(
-            text = "Camera Permission Required",
+            text = "Camera & Audio Access Required",
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
             color = HighContrastText
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = "CarDashCam requires camera access to stream live video to your car mount and record driving segments safely.",
+            text = "Car Dash Cam requires camera and microphone access to stream live video and record driving segments with sound safely.",
             style = MaterialTheme.typography.bodySmall,
             color = SecondaryText,
             textAlign = TextAlign.Center

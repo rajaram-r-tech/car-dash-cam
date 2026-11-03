@@ -31,7 +31,7 @@ data class DashCamSettings(
         val DEFAULT_RESOLUTION = VideoResolution.R_1080P
         const val DEFAULT_FRAME_RATE = 30
         const val DEFAULT_SEGMENT_DURATION_MINUTES = 3
-        const val DEFAULT_AUDIO_ENABLED = false
+        const val DEFAULT_AUDIO_ENABLED = true
         const val DEFAULT_LOOP_RECORDING_ENABLED = true
         const val DEFAULT_MAX_STORAGE_GB = 10
         const val DEFAULT_AUTO_RECORDING_ENABLED = true

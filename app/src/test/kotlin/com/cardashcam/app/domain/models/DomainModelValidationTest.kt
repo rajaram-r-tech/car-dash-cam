@@ -14,7 +14,7 @@ class DomainModelValidationTest {
         assertEquals(VideoResolution.R_1080P, config.resolution)
         assertEquals(30, config.frameRate)
         assertEquals(3, config.segmentDurationMinutes)
-        assertFalse(config.isAudioEnabled)
+        assertTrue(config.isAudioEnabled)
         assertTrue(config.overlays.includeTimestamp)
         assertTrue(config.overlays.includeSpeed)
     }
